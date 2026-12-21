@@ -1,1 +1,1 @@
-export const BaseURL='https://safe-route-be.onrender.com'
+export const BaseURL='https://saferoutebe.onrender.com'

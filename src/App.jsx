@@ -1,40 +1,50 @@
 import "./App.css";
-import { Routes, Route, Navigate } from "react-router-dom";
+import { Routes, Route } from "react-router-dom";
 
 import Login from "./pages/Login";
 import Register from "./pages/Register";
+import Home from "./pages/Home";
+
 import Dashboard from "./pages/Dashboard";
 import ReportHazard from "./pages/ReportHazard";
-import Home from "./pages/Home";
 import ViewReport from "./pages/ViewReport";
 import HazardMap from "./pages/HazardMap";
 import AllReports from "./pages/AllReports";
 import MyReports from "./pages/MyReports";
 import EmergencyWeather from "./pages/EmergencyWeather";
-import AdminDashboard from "./pages/AdminDashboard";
 import HazardDetails from "./pages/HazardDetails";
-import DashboardLayout from "./components/DashboardLayout";
-import { Bounce, ToastContainer } from "react-toastify";
-import ProtectedRoute from "./components/ProtectedRoute";
-import AdminRoute from "./components/AdminRoute";
+import Profile from "./pages/Profile";
+
+import AdminDashboard from "./pages/AdminDashboard";
 import AdminReports from "./pages/AdminReports";
 import ForwardReports from "./pages/ForwardReports";
 import AuthorityTracking from "./pages/AuthorityTracking";
-import Profile from "./pages/Profile";
 
+import AuthorityDashboard from "./pages/AuthorityDashboard";
+
+import DashboardLayout from "./components/DashboardLayout";
+
+import ProtectedRoute from "./components/ProtectedRoute";
+import AdminRoute from "./components/AdminRoute";
+import AuthorityRoute from "./components/AuthorityRoute";
+
+import { Bounce, ToastContainer } from "react-toastify";
+import AuthorityLayout from "./components/Authoritylayout";
+import AuthorityReportDetails from "./pages/AuthorityReportDetails";
 
 function App() {
   return (
     <>
       <Routes>
+        {/* Public Routes */}
         <Route path="/" element={<Home />} />
-
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
 
-        {/* Protected user routes */}
+        {/* User and Admin Routes */}
         <Route element={<ProtectedRoute />}>
           <Route element={<DashboardLayout />}>
+            {/* User Routes */}
             <Route path="/dashboard" element={<Dashboard />} />
             <Route path="/profile" element={<Profile />} />
             <Route path="/report-hazard" element={<ReportHazard />} />
@@ -44,20 +54,33 @@ function App() {
             <Route path="/hazard-details" element={<HazardDetails />} />
             <Route path="/view-report" element={<ViewReport />} />
             <Route path="/emergency-weather" element={<EmergencyWeather />} />
-            <Route path="/forward-reports" element={<ForwardReports />} />
-            <Route path="/authority-tracking" element={<AuthorityTracking />} />
-            
 
-            {/* Admin-only route */}
-
+            {/* Admin Routes */}
             <Route element={<AdminRoute />}>
               <Route path="/admin" element={<AdminDashboard />} />
               <Route path="/admin-reports" element={<AdminReports />} />
+              <Route path="/forward-reports" element={<ForwardReports />} />
+              <Route
+                path="/authority-tracking"
+                element={<AuthorityTracking />}
+              />
             </Route>
+          </Route>
+        </Route>
+
+        {/* Authority Routes */}
+        <Route element={<AuthorityRoute />}>
+          <Route element={<AuthorityLayout />}>
+            <Route path="/authority" element={<AuthorityDashboard />} />
+            <Route
+              path="/authority-report/:id"
+              element={<AuthorityReportDetails />}
+            />
           </Route>
         </Route>
       </Routes>
 
+      {/* Toast Notifications */}
       <ToastContainer
         position="top-right"
         autoClose={5000}

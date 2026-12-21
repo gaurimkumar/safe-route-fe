@@ -109,6 +109,11 @@ export const getAllUsers = async () => {
     return await AxiosConfig("get", `${BaseURL}/admin/getAllUsers`, "", appendToken());
 };
 
+// Get all active Authority accounts
+export const getAllAuthorities = async () => {
+    return await AxiosConfig( "get",`${BaseURL}/admin/getAllAuthorities`, "", appendToken());
+};
+
 // Delete user
 export const deleteUser = async (id) => {
     return await AxiosConfig("delete", `${BaseURL}/admin/${id}/deleteUser`, {}, appendToken());
@@ -145,11 +150,71 @@ export const markNotificationRead = async (id) => {
 
 // Nearby emergency facilities
 export const getNearbyFacilities = async (latitude, longitude) =>
-  await AxiosConfig(
-    "get",
-    `${BaseURL}/getNearbyFacilities?latitude=${latitude}&longitude=${longitude}`,
-    "",
-    appendToken()
+  await AxiosConfig( "get",`${BaseURL}/getNearbyFacilities?latitude=${latitude}&longitude=${longitude}`,"",appendToken()
   );
+
+
+
+// ================= AUTHORITY APIs =================
+
+// Get all reports assigned to logged-in Authority
+export const getAssignedReports = async () => {
+    return await AxiosConfig(
+        "get",
+        `${BaseURL}/authority/getAssignedReports`,
+        "",
+        appendToken()
+    );
+};
+
+// Get one assigned report
+export const getAssignedReport = async (id) => {
+    return await AxiosConfig(
+        "get",
+        `${BaseURL}/authority/${id}/getAssignedReport`,
+        "",
+        appendToken()
+    );
+};
+
+// Accept assigned report
+export const acceptAssignedReport = async (id) => {
+    return await AxiosConfig(
+        "patch",
+        `${BaseURL}/authority/${id}/acceptReport`,
+        {},
+        appendToken()
+    );
+};
+
+// Reject assigned report
+export const rejectAssignedReport = async (id, reqBody) => {
+    return await AxiosConfig(
+        "patch",
+        `${BaseURL}/authority/${id}/rejectReport`,
+        reqBody,
+        appendToken()
+    );
+};
+
+// Update repair progress and remarks
+export const updateRepairProgress = async (id, reqBody) => {
+    return await AxiosConfig(
+        "patch",
+        `${BaseURL}/authority/${id}/updateRepairProgress`,
+        reqBody,
+        appendToken()
+    );
+};
+
+// Upload completion evidence
+export const uploadCompletionEvidence = async (id, reqBody) => {
+    return await AxiosConfig(
+        "post",
+        `${BaseURL}/authority/${id}/uploadCompletionEvidence`,
+        reqBody,
+        appendTokenWithMult()
+    );
+};
 
   

@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { Card, Button, Label } from "flowbite-react";
 import { HiShieldCheck } from "react-icons/hi";
@@ -16,30 +17,30 @@ function Login() {
     e.preventDefault();
 
     try {
-      const reqBody = {
-        email,
-        password,
-      };
-
+      const reqBody = { email, password };
       const result = await loginUser(reqBody);
 
       if (result.status === 200) {
+        const user = result.data.user;
+
         localStorage.setItem("token", result.data.token);
-        localStorage.setItem("user", JSON.stringify(result.data.user));
+        localStorage.setItem("user", JSON.stringify(user));
 
         toast.success("Login successful!");
 
-        if (result.data.user.userType === "admin") {
+        if (user.userType === "admin") {
           navigate("/admin");
+        } else if (user.userType === "authority") {
+          navigate("/authority");
         } else {
           navigate("/dashboard");
         }
-      } else {
-        toast.error(result.response?.data?.message || "Login failed");
       }
     } catch (error) {
       console.log(error);
-      toast.error("Something went wrong");
+      toast.error(
+        error.response?.data?.message || "Something went wrong"
+      );
     }
   };
 
@@ -51,14 +52,20 @@ function Login() {
             <HiShieldCheck className="text-4xl text-white" />
           </div>
 
-          <h1 className="text-3xl font-bold text-[#173D34] mt-4">SafeRoute</h1>
+          <h1 className="text-3xl font-bold text-[#173D34] mt-4">
+            SafeRoute
+          </h1>
 
-          <p className="text-gray-500 mt-2">Road Safety Management Platform</p>
+          <p className="text-gray-500 mt-2">
+            Road Safety Management Platform
+          </p>
         </div>
 
         <Card className="shadow-xl border-0 rounded-2xl p-5">
           <div className="mb-2">
-            <h2 className="text-2xl font-bold text-gray-800">Welcome Back!</h2>
+            <h2 className="text-2xl font-bold text-gray-800">
+              Welcome Back!
+            </h2>
 
             <p className="text-sm text-gray-500 mt-1">
               Please sign in to continue to your account.
