@@ -18,8 +18,9 @@ import {
   HiX
 } from "react-icons/hi";
 
-import { getProfile, updateProfile } from "../services/allApi";
+
 import { toast } from "react-toastify";
+import { getProfile } from "../services/allApi";
 
 function Profile() {
   const [user, setUser] = useState(null);
