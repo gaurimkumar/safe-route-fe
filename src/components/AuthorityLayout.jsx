@@ -8,7 +8,7 @@ import {
 } from "react-icons/hi";
 import { useState } from "react";
 
-function AuthorityLayout() {
+function Authoritylayout() {
   const navigate = useNavigate();
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
@@ -122,4 +122,4 @@ function AuthorityLayout() {
   );
 }
 
-export default AuthorityLayout;
+export default Authoritylayout;

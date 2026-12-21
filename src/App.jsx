@@ -32,6 +32,7 @@ import AdminRoute from "./components/AdminRoute";
 import AuthorityRoute from "./components/AuthorityRoute";
 
 import { Bounce, ToastContainer } from "react-toastify";
+import Authoritylayout from "./components/Authoritylayout";
 
 function App() {
   return (
@@ -74,7 +75,7 @@ function App() {
 
         {/* Authority Routes */}
         <Route element={<AuthorityRoute />}>
-          <Route element={<AuthorityLayout />}>
+          <Route element={<Authoritylayout />}>
             <Route
               path="/authority"
               element={<AuthorityDashboard />}
