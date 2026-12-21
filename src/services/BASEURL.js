@@ -1,0 +1,1 @@
+export const BaseURL='https://safe-route-be.onrender.com'
