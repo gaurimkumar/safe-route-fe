@@ -25,7 +25,7 @@ import AuthorityDashboard from "./pages/AuthorityDashboard";
 import AuthorityReportDetails from "./pages/AuthorityReportDetails";
 
 import DashboardLayout from "./components/DashboardLayout";
-import AuthorityLayout from "./components/Authoritylayout";
+
 
 import ProtectedRoute from "./components/ProtectedRoute";
 import AdminRoute from "./components/AdminRoute";
