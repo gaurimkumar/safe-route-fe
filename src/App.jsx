@@ -29,8 +29,10 @@ import AdminRoute from "./components/AdminRoute";
 import AuthorityRoute from "./components/AuthorityRoute";
 
 import { Bounce, ToastContainer } from "react-toastify";
-import AuthorityLayout from "./components/Authoritylayout";
+
 import AuthorityReportDetails from "./pages/AuthorityReportDetails";
+import AuthorityLayout from "./components/AuthorityLayout";
+
 
 function App() {
   return (
