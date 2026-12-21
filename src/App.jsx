@@ -1,3 +1,4 @@
+
 import "./App.css";
 import { Routes, Route } from "react-router-dom";
 
@@ -21,18 +22,16 @@ import ForwardReports from "./pages/ForwardReports";
 import AuthorityTracking from "./pages/AuthorityTracking";
 
 import AuthorityDashboard from "./pages/AuthorityDashboard";
+import AuthorityReportDetails from "./pages/AuthorityReportDetails";
 
 import DashboardLayout from "./components/DashboardLayout";
+import AuthorityLayout from "./components/Authoritylayout";
 
 import ProtectedRoute from "./components/ProtectedRoute";
 import AdminRoute from "./components/AdminRoute";
 import AuthorityRoute from "./components/AuthorityRoute";
 
 import { Bounce, ToastContainer } from "react-toastify";
-
-import AuthorityReportDetails from "./pages/AuthorityReportDetails";
-import AuthorityLayout from "./components/Authoritylayout";
-
 
 function App() {
   return (
@@ -55,7 +54,10 @@ function App() {
             <Route path="/my-reports" element={<MyReports />} />
             <Route path="/hazard-details" element={<HazardDetails />} />
             <Route path="/view-report" element={<ViewReport />} />
-            <Route path="/emergency-weather" element={<EmergencyWeather />} />
+            <Route
+              path="/emergency-weather"
+              element={<EmergencyWeather />}
+            />
 
             {/* Admin Routes */}
             <Route element={<AdminRoute />}>
@@ -73,7 +75,10 @@ function App() {
         {/* Authority Routes */}
         <Route element={<AuthorityRoute />}>
           <Route element={<AuthorityLayout />}>
-            <Route path="/authority" element={<AuthorityDashboard />} />
+            <Route
+              path="/authority"
+              element={<AuthorityDashboard />}
+            />
             <Route
               path="/authority-report/:id"
               element={<AuthorityReportDetails />}
